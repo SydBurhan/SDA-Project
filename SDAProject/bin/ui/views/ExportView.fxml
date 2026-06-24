@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.ExportController"
+            prefWidth="650" prefHeight="600"
+            styleClass="root">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+            <Label text="Export Tasks" styleClass="h1"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT WITH SCROLLPANE -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="24" alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <!-- Export Icon and Description -->
+                <VBox spacing="12" alignment="CENTER">
+                    <Label text="📤" style="-fx-font-size: 48px;"/>
+                    <Label text="Export Your Tasks" styleClass="h1"/>
+                    <Label text="Choose a format to export your task data" styleClass="body, text-muted"/>
+                </VBox>
+
+                <!-- Export Format Selection -->
+                <VBox styleClass="glass-card" spacing="16" alignment="CENTER" maxWidth="500">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+
+                    <VBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Export Format" styleClass="h3"/>
+                        <ComboBox fx:id="formatBox" prefWidth="400"/>
+                    </VBox>
+
+                    <Separator prefWidth="400"/>
+
+                    <!-- Format Information Cards -->
+                    <VBox spacing="10" prefWidth="400">
+                        <HBox spacing="12" styleClass="content-box" alignment="CENTER_LEFT">
+                            <Label text="📄" style="-fx-font-size: 20px;"/>
+                            <VBox spacing="2">
+                                <Label text="CSV Format" styleClass="body, text-semibold"/>
+                                <Label text="Spreadsheet-compatible (Excel/Sheets)" styleClass="caption, text-muted"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox spacing="12" styleClass="content-box" alignment="CENTER_LEFT">
+                            <Label text="📋" style="-fx-font-size: 20px;"/>
+                            <VBox spacing="2">
+                                <Label text="TXT Format" styleClass="body, text-semibold"/>
+                                <Label text="Plain text (any editor)" styleClass="caption, text-muted"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <Separator prefWidth="400"/>
+
+                    <!-- Export Button (Moved inside glass card) -->
+                    <HBox spacing="12" alignment="CENTER">
+                        <Button text="Cancel" onAction="#onBack" styleClass="secondary-button" prefWidth="140"/>
+                        <Button text="📥 Export Now" onAction="#onExport" styleClass="primary-button" prefWidth="180"/>
+                    </HBox>
+
+                    <!-- Info Box -->
+                    <HBox spacing="8" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 8; -fx-padding: 10;" prefWidth="400">
+                        <Label text="ℹ️" style="-fx-font-size: 14px;"/>
+                        <Label text="All tasks will be exported with complete details" styleClass="caption, text-muted" wrapText="true"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

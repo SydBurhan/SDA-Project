@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.EditTaskController"
+            prefWidth="700" prefHeight="650"
+            styleClass="root">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+            <Label text="Edit Task" styleClass="h1"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN FORM -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <!-- Form Container -->
+                <VBox styleClass="glass-card" spacing="20">
+
+                    <!-- Title Field -->
+                    <VBox spacing="8">
+                        <Label text="Task Title *" styleClass="body, text-semibold"/>
+                        <TextField fx:id="titleField" promptText="Enter task title..."/>
+                    </VBox>
+
+                    <!-- Description Field -->
+                    <VBox spacing="8">
+                        <Label text="Description" styleClass="body, text-semibold"/>
+                        <TextArea fx:id="descriptionField"
+                                  promptText="Enter task description..."
+                                  prefRowCount="4"
+                                  wrapText="true"/>
+                    </VBox>
+
+                    <!-- Two Column Layout -->
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <!-- Category Field -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Category" styleClass="body, text-semibold"/>
+                            <TextField fx:id="categoryField" promptText="e.g., Work, Personal"/>
+                        </VBox>
+
+                        <!-- Priority Field -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Priority *" styleClass="body, text-semibold"/>
+                            <ComboBox fx:id="priorityBox" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Status Field -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Status *" styleClass="body, text-semibold"/>
+                            <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Deadline Field -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Deadline" styleClass="body, text-semibold"/>
+                            <DatePicker fx:id="deadlinePicker" maxWidth="Infinity"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Info Box -->
+                    <HBox spacing="8" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 8; -fx-padding: 12;">
+                        <Label text="✏️" style="-fx-font-size: 16px;"/>
+                        <VBox spacing="4">
+                            <Label text="Editing existing task" styleClass="body-small, text-semibold"/>
+                            <Label text="Make your changes and click Save to update" styleClass="caption, text-muted"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM - ACTION BUTTONS -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER" spacing="16">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button text="Cancel" onAction="#onBack" styleClass="secondary-button" prefWidth="140"/>
+            <Button text="💾 Save Changes" onAction="#onSave" styleClass="primary-button" prefWidth="180"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

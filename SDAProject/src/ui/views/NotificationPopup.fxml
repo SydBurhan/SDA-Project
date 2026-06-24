@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ui.controllers.NotificationController"
+      styleClass="content-box"
+      prefWidth="400"
+      prefHeight="500"
+      spacing="12">
+    
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="🔔 Notifications" styleClass="h2"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="markAllReadButton" 
+                text="Mark All Read" 
+                styleClass="secondary-button"
+                onAction="#onMarkAllRead"/>
+        <Button text="✕" 
+                styleClass="secondary-button"
+                onAction="#onClose"
+                style="-fx-min-width: 30px; -fx-pref-width: 30px;"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Notifications List -->
+    <ListView fx:id="notificationListView" 
+              VBox.vgrow="ALWAYS"
+              style="-fx-background-color: transparent;">
+        <placeholder>
+            <VBox alignment="CENTER" spacing="12" style="-fx-padding: 40px;">
+                <Label text="📭" style="-fx-font-size: 48px;"/>
+                <Label text="No notifications" styleClass="h3"/>
+                <Label text="You're all caught up!" styleClass="body, text-muted"/>
+            </VBox>
+        </placeholder>
+    </ListView>
+
+</VBox>

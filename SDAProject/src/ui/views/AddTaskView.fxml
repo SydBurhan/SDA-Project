@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.AddTaskController"
+            prefWidth="700" prefHeight="650"
+            styleClass="root">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+            <Label text="Create New Task" styleClass="h1"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN FORM -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <!-- Form Container -->
+                <VBox styleClass="glass-card" spacing="20">
+
+                    <!-- Title Field -->
+                    <VBox spacing="8">
+                        <Label text="Task Title *" styleClass="body, text-semibold"/>
+                        <TextField fx:id="titleField" promptText="Enter task title..."/>
+                    </VBox>
+
+                    <!-- Description Field -->
+                    <VBox spacing="8">
+                        <Label text="Description" styleClass="body, text-semibold"/>
+                        <TextArea fx:id="descriptionField"
+                                  promptText="Enter task description..."
+                                  prefRowCount="4"
+                                  wrapText="true"/>
+                    </VBox>
+
+                    <!-- Two Column Layout for Category and Priority -->
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <!-- Category Field -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Category" styleClass="body, text-semibold"/>
+                            <TextField fx:id="categoryField" promptText="e.g., Work, Personal"/>
+                        </VBox>
+
+                        <!-- Priority Field -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Priority *" styleClass="body, text-semibold"/>
+                            <ComboBox fx:id="priorityBox" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Status Field -->
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Status *" styleClass="body, text-semibold"/>
+                            <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Deadline Field -->
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Deadline" styleClass="body, text-semibold"/>
+                            <DatePicker fx:id="deadlinePicker" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <!-- Assign To Field (Supervisor Only) - Multi-select up to 3 -->
+                        <VBox fx:id="assigneeContainer" spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" visible="false" managed="false">
+                            <Label text="Assign To (Select up to 3 employees)" styleClass="body, text-semibold"/>
+                            <ListView fx:id="assigneeListView" prefHeight="120" maxWidth="Infinity"/>
+                            <Label text="Hold Ctrl/Cmd to select multiple employees (max 3)" styleClass="caption, text-muted"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Help Text -->
+                    <HBox spacing="8" style="-fx-background-color: rgba(99, 102, 241, 0.1); -fx-background-radius: 8; -fx-padding: 12;">
+                        <Label text="ℹ️" style="-fx-font-size: 16px;"/>
+                        <Label text="Fields marked with * are required" styleClass="body-small, text-muted" wrapText="true"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM - ACTION BUTTONS -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER" spacing="16">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button text="Cancel" onAction="#onBack" styleClass="secondary-button" prefWidth="140"/>
+            <Button text="💾 Save Task" onAction="#onSave" styleClass="primary-button" prefWidth="160"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

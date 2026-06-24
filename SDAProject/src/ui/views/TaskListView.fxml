@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.TaskListController"
+            prefWidth="1000" prefHeight="700"
+            styleClass="root">
+
+    <!-- TOP SECTION -->
+    <top>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+
+            <!-- Header Bar -->
+            <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+                <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+                <Label text="Task List" styleClass="h1"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="addTaskButton" text="+ Add Task" onAction="#onAddTask" styleClass="primary-button"/>
+            </HBox>
+
+            <!-- Statistics Cards -->
+            <HBox spacing="16" alignment="CENTER">
+                <VBox styleClass="stat-card" spacing="4" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Total Tasks" styleClass="caption, text-muted"/>
+                    <Label fx:id="totalTasksLabel" text="0" styleClass="h1"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" spacing="4" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Completed" styleClass="caption, text-muted"/>
+                    <Label fx:id="completedTasksLabel" text="0" styleClass="h1" style="-fx-text-fill: #10b981;"/>
+                </VBox>
+
+                <VBox styleClass="stat-card" spacing="4" alignment="CENTER" HBox.hgrow="ALWAYS">
+                    <Label text="Pending" styleClass="caption, text-muted"/>
+                    <Label fx:id="pendingTasksLabel" text="0" styleClass="h1" style="-fx-text-fill: #f59e0b;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Search and Filter Bar -->
+            <HBox styleClass="content-box" spacing="12" alignment="CENTER_LEFT">
+                <Label text="🔍" style="-fx-font-size: 18px;"/>
+                <TextField fx:id="searchField"
+                           promptText="Search by title or category..."
+                           prefWidth="300"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Search" onAction="#onSearch" styleClass="primary-button"/>
+                <Button text="Clear" onAction="#onClearSearch" styleClass="secondary-button"/>
+
+                <Separator orientation="VERTICAL"/>
+
+                <Label text="Sort:" styleClass="body-small"/>
+                <ComboBox fx:id="sortBox" prefWidth="150"/>
+                <Button text="Apply" onAction="#onSort" styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER - TABLE -->
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <TableView fx:id="taskTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="titleCol" text="Title" prefWidth="300"/>
+                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="180"/>
+                    <TableColumn fx:id="priorityCol" text="Priority" prefWidth="140"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="140"/>
+                </columns>
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="12">
+                        <Label text="📭" style="-fx-font-size: 48px;"/>
+                        <Label text="No tasks found" styleClass="h3"/>
+                        <Label text="Create your first task to get started" styleClass="body, text-muted"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- BOTTOM - ACTION BUTTONS (Hidden for Employees) -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER" spacing="16">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button fx:id="editTaskButton"
+                    text="✏️ Edit Task"
+                    prefWidth="160"
+                    onAction="#onEditTask"
+                    styleClass="secondary-button"/>
+
+            <Button fx:id="deleteTaskButton"
+                    text="🗑️ Delete Task"
+                    prefWidth="160"
+                    onAction="#onDeleteTask"
+                    styleClass="danger-button"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

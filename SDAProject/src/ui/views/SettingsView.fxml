@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.SettingsController"
+            prefWidth="800" prefHeight="700"
+            styleClass="root">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="header" spacing="16" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+            <Label text="Settings" styleClass="h2"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" text="" styleClass="body-large, text-muted"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="24">
+                <padding>
+                    <Insets top="30" right="40" bottom="30" left="40"/>
+                </padding>
+
+                <!-- Profile Section -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="👤" style="-fx-font-size: 24px;"/>
+                        <Label text="Profile" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+                    
+                    <VBox spacing="12">
+                        <Label text="Profile Picture" styleClass="body, text-semibold"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="📷" style="-fx-font-size: 48px; -fx-background-color: #e5e7eb; -fx-padding: 20px; -fx-background-radius: 50%;"/>
+                            <VBox spacing="4">
+                                <Button text="Upload Avatar" styleClass="secondary-button" disable="true"/>
+                                <Label text="Coming soon - Upload custom profile picture" styleClass="caption, text-muted"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                    
+                    <VBox spacing="12">
+                        <Label text="Personal Information" styleClass="body, text-semibold"/>
+                        <Label text="Update your name, email, and contact details" styleClass="caption, text-muted"/>
+                        <Button text="Edit Profile" styleClass="secondary-button" disable="true" prefWidth="150"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Appearance Settings -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="🎨" style="-fx-font-size: 24px;"/>
+                        <Label text="Appearance" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="12">
+                        <Label text="Theme" styleClass="body, text-semibold"/>
+                        <HBox spacing="12">
+                            <Button text="☀ Light" onAction="#onLightTheme" styleClass="secondary-button" prefWidth="120"/>
+                            <Button text="🌙 Dark" onAction="#onDarkTheme" styleClass="secondary-button" prefWidth="120"/>
+                        </HBox>
+                        <Label text="Choose between light and dark themes" styleClass="caption, text-muted"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Font Size" styleClass="body, text-semibold"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="Small" styleClass="caption"/>
+                            <Slider fx:id="fontSizeSlider" min="10" max="30" value="14" prefWidth="250" showTickMarks="true" disable="true"/>
+                            <Label text="Large" styleClass="caption"/>
+                        </HBox>
+                        <Label text="Coming soon - Adjust the application font size" styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Notifications Settings -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="🔔" style="-fx-font-size: 24px;"/>
+                        <Label text="Notifications" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="12">
+                        <Label text="Notification Preferences" styleClass="body, text-semibold"/>
+                        <CheckBox fx:id="notificationsBox" text="Enable in-app notifications" styleClass="body" disable="true"/>
+                        <CheckBox text="Email notifications for new tasks" styleClass="body" disable="true"/>
+                        <CheckBox text="Desktop notifications" styleClass="body" disable="true"/>
+                        <CheckBox text="Sound alerts" styleClass="body" disable="true"/>
+                        <Label text="Coming soon - Customize notification preferences" styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Security Settings -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="🔒" style="-fx-font-size: 24px;"/>
+                        <Label text="Security" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="12">
+                        <Label text="Password" styleClass="body, text-semibold"/>
+                        <Label text="Change your account password" styleClass="caption, text-muted"/>
+                        <Button text="Change Password" styleClass="secondary-button" disable="true" prefWidth="180"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Session Management" styleClass="body, text-semibold"/>
+                        <CheckBox text="Auto-logout after 30 minutes of inactivity" styleClass="body" disable="true"/>
+                        <CheckBox text="Remember me on this device" styleClass="body" disable="true"/>
+                        <Label text="Coming soon - Manage your session settings" styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Task Preferences -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="📋" style="-fx-font-size: 24px;"/>
+                        <Label text="Task Preferences" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="12">
+                        <Label text="Default View" styleClass="body, text-semibold"/>
+                        <ComboBox fx:id="defaultSortBox" promptText="Select default sort order" disable="true" prefWidth="250"/>
+                        <Label text="Coming soon - Set your preferred default view" styleClass="caption, text-muted"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Display Options" styleClass="body, text-semibold"/>
+                        <CheckBox text="Show completed tasks" styleClass="body" disable="true"/>
+                        <CheckBox text="Compact view" styleClass="body" disable="true"/>
+                        <Label text="Coming soon - Customize task display" styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Advanced Settings -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="⚙️" style="-fx-font-size: 24px;"/>
+                        <Label text="Advanced" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <HBox spacing="8" style="-fx-background-color: rgba(245, 158, 11, 0.1); -fx-background-radius: 8; -fx-padding: 12;">
+                        <Label text="⚠️" style="-fx-font-size: 16px;"/>
+                        <Label text="Advanced settings may affect application performance" styleClass="body-small, text-muted" wrapText="true"/>
+                    </HBox>
+                    
+                    <VBox spacing="12">
+                        <Label text="Language & Region" styleClass="body, text-semibold"/>
+                        <ComboBox promptText="Select language" disable="true" prefWidth="200"/>
+                        <Label text="Coming soon - Multi-language support" styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+                <!-- About Section -->
+                <VBox styleClass="glass-card" spacing="16">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="ℹ️" style="-fx-font-size: 24px;"/>
+                        <Label text="About" styleClass="h3"/>
+                    </HBox>
+                    <Separator/>
+
+                    <VBox spacing="4">
+                        <Label text="TriManage Pro" styleClass="h4"/>
+                        <Label text="Version 1.0.0" styleClass="body-small, text-muted"/>
+                        <Label text="Enterprise Task Management System" styleClass="body-small, text-muted"/>
+                        <Label text="© 2024 TriManage Pro. All rights reserved." styleClass="caption, text-muted"/>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- BOTTOM - ACTION BUTTONS -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER" spacing="16">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button text="Reset to Default" onAction="#onReset" styleClass="secondary-button" prefWidth="160"/>
+            <Button text="💾 Save Settings" onAction="#onSave" styleClass="primary-button" prefWidth="160"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

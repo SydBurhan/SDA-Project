@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.LoginController"
+            prefWidth="500" prefHeight="650"
+            styleClass="root"
+            onKeyPressed="#onKeyPressed">
+
+    <center>
+        <VBox fx:id="loginBox" alignment="CENTER" spacing="20" styleClass="content-box" maxWidth="400"
+              style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 20, 0, 0, 5);">
+            <padding>
+                <Insets top="50" right="50" bottom="50" left="50"/>
+            </padding>
+
+            <!-- App Icon with subtle animation -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label text="📋" style="-fx-font-size: 42px;"/>
+                <Label text="Welcome Back 👋" styleClass="display-text" style="-fx-font-size: 28px;"/>
+                <Label text="Let's explore the app again with us." styleClass="body-large, text-muted"/>
+            </VBox>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="SOMETIMES" minHeight="10" maxHeight="20"/>
+
+            <!-- Username Field with focus effect -->
+            <VBox spacing="8">
+                <Label text="Username" styleClass="h4"/>
+                <TextField fx:id="usernameField"
+                           promptText="Enter your username"
+                           styleClass="modern-input"
+                           prefHeight="45"
+                           onKeyPressed="#onKeyPressed"
+                           style="-fx-transition: all 0.3s ease;"/>
+            </VBox>
+
+            <!-- Password Field with Show/Hide Toggle -->
+            <VBox spacing="8">
+                <HBox alignment="CENTER_LEFT" spacing="0">
+                    <Label text="Password" styleClass="h4" HBox.hgrow="ALWAYS"/>
+                    <!-- Show/Hide Password Toggle Button -->
+                    <Button fx:id="togglePasswordButton"
+                            text="👁"
+                            onAction="#onTogglePassword"
+                            styleClass="icon-button"
+                            style="-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 4px 8px; -fx-font-size: 16px; -fx-border-width: 0;"
+                            focusTraversable="false">
+                        <tooltip>
+                            <Tooltip text="Show/Hide Password"/>
+                        </tooltip>
+                    </Button>
+                </HBox>
+                
+                <!-- Password Field (hidden by default) -->
+                <PasswordField fx:id="passwordField"
+                               promptText="Enter your password"
+                               styleClass="modern-input"
+                               prefHeight="45"
+                               onKeyPressed="#onKeyPressed"
+                               style="-fx-transition: all 0.3s ease;"/>
+                
+                <!-- Text Field (for showing password) -->
+                <TextField fx:id="passwordTextField"
+                           promptText="Enter your password"
+                           styleClass="modern-input"
+                           prefHeight="45"
+                           visible="false"
+                           managed="false"
+                           onKeyPressed="#onKeyPressed"
+                           style="-fx-transition: all 0.3s ease;"/>
+            </VBox>
+
+            <!-- Error Message with slide-in animation -->
+            <Label fx:id="errorLabel"
+                   wrapText="true"
+                   visible="false"
+                   managed="false"
+                   styleClass="body-small"
+                   style="-fx-text-fill: #ef4444; -fx-background-color: rgba(239, 68, 68, 0.1); -fx-padding: 8px 12px; -fx-background-radius: 6px;"/>
+
+            <!-- Login Button with hover effect and loading state -->
+            <Button fx:id="loginButton"
+                    text="Login"
+                    onAction="#handleLogin"
+                    styleClass="primary-button"
+                    prefHeight="50"
+                    maxWidth="Infinity"
+                    style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-cursor: hand; -fx-transition: all 0.2s ease;">
+                <tooltip>
+                    <Tooltip text="Press Enter or click to login"/>
+                </tooltip>
+            </Button>
+
+        </VBox>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label text="TriManage Pro v1.0 | Enterprise Task Management" styleClass="caption, text-muted"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

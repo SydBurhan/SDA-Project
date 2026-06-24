@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.controllers.StatisticsController"
+            prefWidth="1100" prefHeight="750"
+            styleClass="root">
+ 	
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="top-bar" spacing="12" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Button text="← Back" onAction="#onBack" styleClass="secondary-button"/>
+            <Label text="Statistics &amp; Analytics" styleClass="h1"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="24">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <!-- Summary Statistics Cards -->
+                <VBox spacing="12">
+                    <Label text="Overview" styleClass="h2"/>
+
+                    <GridPane hgap="16" vgap="16">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                        </columnConstraints>
+
+                        <!-- Total Tasks Card -->
+                        <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                              GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="📊" style="-fx-font-size: 32px;"/>
+                            <Label text="Total Tasks" styleClass="body-small, text-muted"/>
+                            <Label fx:id="totalTasksLabel" text="0" styleClass="display-text"/>
+                        </VBox>
+
+                        <!-- Pending Tasks Card -->
+                        <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                              GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="⏳" style="-fx-font-size: 32px;"/>
+                            <Label text="Pending" styleClass="body-small, text-muted"/>
+                            <Label fx:id="pendingTasksLabel" text="0" styleClass="display-text" style="-fx-text-fill: #f59e0b;"/>
+                        </VBox>
+
+                        <!-- Completed Tasks Card -->
+                        <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                              GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="✅" style="-fx-font-size: 32px;"/>
+                            <Label text="Completed" styleClass="body-small, text-muted"/>
+                            <Label fx:id="completedTasksLabel" text="0" styleClass="display-text" style="-fx-text-fill: #10b981;"/>
+                        </VBox>
+
+                        <!-- Overdue Tasks Card -->
+                        <VBox styleClass="stat-card" spacing="8" alignment="CENTER"
+                              GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <Label text="⚠️" style="-fx-font-size: 32px;"/>
+                            <Label text="Overdue" styleClass="body-small, text-muted"/>
+                            <Label fx:id="overdueLabel" text="0" styleClass="display-text" style="-fx-text-fill: #ef4444;"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Priority Breakdown -->
+                <VBox spacing="12">
+                    <Label text="Priority Breakdown" styleClass="h2"/>
+
+                    <HBox spacing="16">
+                        <!-- High Priority Card -->
+                        <VBox styleClass="elevated-card" spacing="6" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                            <Label text="🔴 High Priority" styleClass="body, text-semibold"/>
+                            <Label fx:id="highPriorityLabel" text="0 tasks" styleClass="h2" style="-fx-text-fill: #ef4444;"/>
+                        </VBox>
+
+                        <!-- Medium Priority Card -->
+                        <VBox styleClass="elevated-card" spacing="6" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                            <Label text="🟡 Medium Priority" styleClass="body, text-semibold"/>
+                            <Label fx:id="mediumPriorityLabel" text="0 tasks" styleClass="h2" style="-fx-text-fill: #f59e0b;"/>
+                        </VBox>
+
+                        <!-- Low Priority Card -->
+                        <VBox styleClass="elevated-card" spacing="6" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                            <Label text="🟢 Low Priority" styleClass="body, text-semibold"/>
+                            <Label fx:id="lowPriorityLabel" text="0 tasks" styleClass="h2" style="-fx-text-fill: #10b981;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <Separator/>
+
+                <!-- Charts Section -->
+                <VBox spacing="12">
+                    <Label text="Visual Analytics" styleClass="h2"/>
+
+                    <HBox spacing="20" alignment="CENTER">
+                        <!-- Pie Chart -->
+                        <VBox styleClass="glass-card" spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                            <Label text="Status Distribution" styleClass="h3"/>
+                            <PieChart fx:id="statusPieChart" prefWidth="400" prefHeight="350" legendVisible="true"/>
+                        </VBox>
+
+                        <!-- Bar Chart -->
+                        <VBox styleClass="glass-card" spacing="12" alignment="CENTER" HBox.hgrow="ALWAYS">
+                            <Label text="Priority Analysis" styleClass="h3"/>
+                            <BarChart fx:id="priorityBarChart" prefWidth="400" prefHeight="350" legendVisible="false">
+                                <xAxis>
+                                    <CategoryAxis label="Priority Level"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Number of Tasks"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
